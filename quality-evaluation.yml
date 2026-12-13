@@ -1,0 +1,29 @@
+name: Bancue quality evaluation
+on:
+  push:
+    branches: [main, 'feature/quality-evaluation-v2']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Run retrieval challenge (diagnostic, not a release gate)
+        if: always()
+        run: python -m scripts.evaluate_challenge --output challenge-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-challenge-report
+          path: apps/api/challenge-report.json
