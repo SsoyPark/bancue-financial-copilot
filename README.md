@@ -8,7 +8,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
 ![React](https://img.shields.io/badge/React-TypeScript-61dafb)
 ![Gemini](https://img.shields.io/badge/Gemini-3.6_Flash-orange)
-![Version](https://img.shields.io/badge/version-v0.3.0-315d93)
+![Version](https://img.shields.io/badge/version-v0.4.0-315d93)
 
 ---
 
@@ -277,7 +277,7 @@ GitHub Actions를 통해 코드 변경 시 자동화 테스트를 실행하고, 
 | 금융 위험도 및 답변 안전성 검증 | 47 |
 | **합계** | **153** |
 
-최종 자동화 테스트 153개가 모두 통과했으며, 개발 브랜치와 PR의 CI 실행 성공을 확인했다.
+최종 자동화 테스트 153개가 모두 통과했으며, GitHub Actions에서도 같은 테스트를 실행한다.
 
 ### 상세 평가 보고서
 
@@ -306,9 +306,9 @@ GitHub Actions를 통해 코드 변경 시 자동화 테스트를 실행하고, 
 
 V1·V2의 검색 정책과 V3의 후속 조치 판단 모듈은 기존 방식과의 성능 비교 및 검증을 위해 별도로 구현했으며, 기본 서비스의 검색 및 상담 처리 경로에는 연결하지 않았다.
 
-금융사고 위험 판단, 개인정보 보호, 답변 품질 검증 및 승인 정책의 개선 사항은 개발 브랜치의 서비스 API에 반영했다.
+금융사고 위험 판단, 개인정보 보호, 답변 품질 검증 및 승인 정책의 개선 사항은 서비스 API에 반영했다.
 
-현재 추가적인 안전성 및 일반화 성능 검증을 위해 [Draft PR](https://github.com/SsoyPark/bancue-financial-copilot/pull/2) 상태로 관리하고 있다. 프로젝트 버전은 v0.3.0이며, V1~V3은 정식 배포 버전이 아닌 품질 개선 실험 단계다.
+프로젝트 버전은 [v0.4.0](CHANGELOG.md)이며, V1~V3은 정식 배포 버전이 아닌 품질 개선 실험 단계다.
 
 관리자 이관은 상담 상태 변경 및 처리 이력 기록을 지원하며, 실제 상담원 연결이나 고객 대상 답변 전송은 구현 범위에 포함하지 않았다.
 

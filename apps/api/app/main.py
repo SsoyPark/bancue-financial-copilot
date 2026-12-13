@@ -77,7 +77,7 @@ ACTIVE_CONSULTATIONS = [
 DATA_SOURCE = "aihub-json" if LOAD_RESULT.items else "built-in-seed"
 
 
-app = FastAPI(title="BANCUE API", version="0.1.0")
+app = FastAPI(title="BANCUE API", version="0.4.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
