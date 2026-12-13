@@ -4,10 +4,12 @@ from app.models import (
     ActionRequest,
     Consultation,
     ConsultationStatus,
+    DraftQualityReport,
+    Evidence,
     RiskLevel,
     WorkflowAction,
-    DraftQualityReport,
 )
+from app.quality import evaluate_draft_quality
 from app.workflow import WorkflowError, apply_action
 
 
@@ -15,7 +17,7 @@ def consultation(
     risk: RiskLevel = RiskLevel.LOW,
     status: ConsultationStatus = ConsultationStatus.READY,
 ) -> Consultation:
-    return Consultation(
+    item = Consultation(
         id="workflow-test-1",
         customer="고객",
         topic="자동이체",
@@ -26,9 +28,21 @@ def consultation(
         waiting_time="00:00",
         intent="자동이체 조회",
         required_checks=["본인확인", "근거 문서 유효일 확인"],
-        draft="근거 기반 초안",
+        draft="본인확인 후 자동이체 내역을 조회할 수 있습니다. 상담사 검토 후 안내해 주세요.",
+        evidence=[
+            Evidence(
+                document_id="demo",
+                title="자동이체",
+                section="조회",
+                effective_date="2026-01-01",
+                excerpt="본인확인 후 자동이체 조회",
+            )
+        ],
+        draft_source_ids=["demo"],
         draft_generated=True,
     )
+
+    return item.model_copy(update={"draft_quality": evaluate_draft_quality(item)})
 
 
 def request(action: WorkflowAction, checks: list[str] | None = None) -> ActionRequest:

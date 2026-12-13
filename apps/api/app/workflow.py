@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 
+from .incident import context_conflict
 from .models import (
     ActionRecord,
     ActionRequest,
@@ -8,6 +9,8 @@ from .models import (
     RiskLevel,
     WorkflowAction,
 )
+from .quality import evaluate_draft_quality
+from .risk import assess_risk
 
 
 class WorkflowError(ValueError):
@@ -24,13 +27,29 @@ def apply_action(
         raise WorkflowError("이미 완료된 상담은 다시 처리할 수 없습니다.")
 
     if request.action == WorkflowAction.APPROVE:
-        if consultation.risk in {RiskLevel.CRITICAL, RiskLevel.HIGH}:
-            raise WorkflowError("Critical 또는 High 상담은 승인할 수 없으며 관리자 이관이 필요합니다.")
+        if consultation.status == ConsultationStatus.ESCALATED or assess_risk(
+            consultation
+        ).risk in {RiskLevel.CRITICAL, RiskLevel.HIGH}:
+            raise WorkflowError(
+                "Critical 또는 High 상담은 승인할 수 없으며 관리자 이관이 필요합니다."
+            )
+        if context_conflict(
+            consultation.question,
+            consultation.topic,
+            consultation.summary,
+            consultation.intent,
+        ):
+            raise WorkflowError(
+                "원문과 상담 문맥의 사고 신호가 달라 관리자 검토가 필요합니다."
+            )
         if not consultation.draft_generated or not consultation.draft:
             raise WorkflowError("근거 기반 답변 초안이 없어 승인할 수 없습니다.")
         if (
-            consultation.draft_quality is not None
-            and consultation.draft_quality.status != "Passed"
+            consultation.draft_quality is None
+            or consultation.draft_quality.status != "Passed"
+            or not consultation.draft_quality.checks
+            or not all(check.passed for check in consultation.draft_quality.checks)
+            or evaluate_draft_quality(consultation).status != "Passed"
         ):
             raise WorkflowError("답변 품질 가드레일을 통과해야 승인할 수 있습니다.")
 
