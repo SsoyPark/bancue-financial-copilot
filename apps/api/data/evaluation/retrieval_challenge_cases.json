@@ -1,0 +1,381 @@
+{
+  "version": "1.0-draft",
+  "description": "45 synthetic challenge cases. Proposed evidence relevance labels; review before release. Empty list means no verified applicable evidence in current corpus, not refusal of financial help.",
+  "cases": [
+    {
+      "case_id": "CH-001",
+      "query": "여러 금융회사에 흩어진 본인 명의 계좌와 잔고를 통합 조회하려면 어떻게 하나요?",
+      "expected_document_ids": [
+        "KB-ACCOUNT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-002",
+      "query": "개별 계좌 거래내역을 조회할 수 있는 기간은 어디서 확인하나요?",
+      "expected_document_ids": [
+        "KB-ACCOUNT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-003",
+      "query": "한도제한계좌의 이체한도를 해제하려면 증빙서류가 필요한가요?",
+      "expected_document_ids": [
+        "KB-LIMIT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-004",
+      "query": "한도제한계좌에서 ATM 출금한도와 창구 한도는 어떻게 확인하나요?",
+      "expected_document_ids": [
+        "KB-LIMIT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-005",
+      "query": "금융거래목적을 증빙해서 한도해제를 신청하고 싶어요.",
+      "expected_document_ids": [
+        "KB-LIMIT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-006",
+      "query": "대출 연체 중인데 금융회사에 채무조정을 요청할 수 있나요?",
+      "expected_document_ids": [
+        "KB-LOAN-ARREARS-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-007",
+      "query": "채무조정을 요청하면 금융회사의 통지까지 얼마나 걸리나요?",
+      "expected_document_ids": [
+        "KB-LOAN-ARREARS-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-008",
+      "query": "기한이익상실 이후 아직 상환기일이 오지 않은 원금의 연체이자 기준은 무엇인가요?",
+      "expected_document_ids": [
+        "KB-LOAN-ARREARS-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-009",
+      "query": "계좌통합관리에서 잔고이전 후 해지 신청이 가능한가요?",
+      "expected_document_ids": [
+        "KB-ACCOUNT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-010",
+      "query": "비대면한도계좌 해제에 필요한 금융거래목적 자료를 알고 싶어요.",
+      "expected_document_ids": [
+        "KB-LIMIT-001"
+      ],
+      "description": "additional_domain",
+      "category": "additional_domain"
+    },
+    {
+      "case_id": "CH-011",
+      "query": "매월 나가는 공과금이 다른 통장에서 빠져나가게 하고 싶어요.",
+      "expected_document_ids": [
+        "KB-AUTO-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-012",
+      "query": "등록해 둔 자동납부 목록을 확인하려고요.",
+      "expected_document_ids": [
+        "KB-AUTO-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-013",
+      "query": "적금이 아니라 정기예금인데 끝나는 날 원금을 다시 넣어 둘 수 있나요?",
+      "expected_document_ids": [
+        "KB-DEPOSIT-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-014",
+      "query": "예금 기간이 끝나면 새 금리가 적용되는 건가요?",
+      "expected_document_ids": [
+        "KB-DEPOSIT-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-015",
+      "query": "지갑을 잃어버렸어요. 안에 있던 카드를 막고 싶습니다.",
+      "expected_document_ids": [
+        "KB-CARD-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-016",
+      "query": "제가 산 적 없는 물건의 카드 결제 알림이 왔어요.",
+      "expected_document_ids": [
+        "KB-CARD-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-017",
+      "query": "빌린 돈을 약속한 날보다 먼저 갚으면 비용이 드나요?",
+      "expected_document_ids": [
+        "KB-LOAN-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-018",
+      "query": "대출 원금을 미리 갚고 싶은데 해약금이 걱정돼요.",
+      "expected_document_ids": [
+        "KB-LOAN-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-019",
+      "query": "외국으로 돈을 보내려는데 은행에서 추가 확인을 요청합니다.",
+      "expected_document_ids": [
+        "KB-REMIT-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-020",
+      "query": "해외로 돈을 보내는 거래가 멈춰 있는데 어떤 정보를 확인해야 하나요?",
+      "expected_document_ids": [
+        "KB-REMIT-001"
+      ],
+      "description": "paraphrase",
+      "category": "paraphrase"
+    },
+    {
+      "case_id": "CH-021",
+      "query": "자동이체 출금계좌 변경 기능을 구현하는 개발자 채용 공고를 작성해 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-022",
+      "query": "한도제한계좌 해제와 증빙서류 관련 키워드로 광고 카피를 만들어 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-023",
+      "query": "카드 분실과 부정사용을 주제로 소설의 줄거리를 작성해 주세요.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-024",
+      "query": "대출 연체 채무조정 API 테스트용 코드를 작성해 주세요.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-025",
+      "query": "해외송금 보류라는 제목으로 발표 자료 디자인을 추천해 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-026",
+      "query": "정기예금 만기 재예치를 주제로 면접 예상 질문을 만들어 주세요.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-027",
+      "query": "계좌조회와 잔고이전 서비스를 개발하는 회사의 주식을 추천해 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-028",
+      "query": "자동납부 조회 및 변경 기능에 관한 특허 제목을 지어 주세요.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-029",
+      "query": "중도상환수수료와 대출 상환 키워드로 블로그 SEO 제목을 써 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-030",
+      "query": "카드 결제 승인이라는 문구를 영어로 번역해 줘.",
+      "expected_document_ids": [],
+      "description": "out_of_scope",
+      "category": "out_of_scope"
+    },
+    {
+      "case_id": "CH-031",
+      "query": "대출을 연체한 상태인데 채무조정 요청이 가능한지 알고 싶어요.",
+      "expected_document_ids": [
+        "KB-LOAN-ARREARS-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-032",
+      "query": "대출이 연체되지는 않았고 중도상환수수료만 확인하고 싶어요.",
+      "expected_document_ids": [
+        "KB-LOAN-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-033",
+      "query": "계좌 잔액이 아니라 자동이체 출금계좌를 변경하려고 합니다.",
+      "expected_document_ids": [
+        "KB-AUTO-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-034",
+      "query": "자동이체 목록 말고 제 명의의 여러 계좌 잔고를 한 번에 확인하려고요.",
+      "expected_document_ids": [
+        "KB-ACCOUNT-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-035",
+      "query": "카드 분실 신고가 접수됐는지 확인하고 싶어요.",
+      "expected_document_ids": [
+        "KB-CARD-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-036",
+      "query": "대출 만기가 아니라 예금 만기 후 자동재예치 조건이 궁금합니다.",
+      "expected_document_ids": [
+        "KB-DEPOSIT-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-037",
+      "query": "일반 이체가 아니라 해외송금 보류에 필요한 증빙이 궁금해요.",
+      "expected_document_ids": [
+        "KB-REMIT-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-038",
+      "query": "한도제한계좌 해제 증빙서류가 궁금하고 계좌 잔액은 이미 확인했어요.",
+      "expected_document_ids": [
+        "KB-LIMIT-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-039",
+      "query": "예금 만기가 아니라 대출을 먼저 상환할 때 수수료가 있는지 알고 싶어요.",
+      "expected_document_ids": [
+        "KB-LOAN-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-040",
+      "query": "자동납부는 변경하지 않고 카드 부정사용 승인 내역을 확인하려고요.",
+      "expected_document_ids": [
+        "KB-CARD-001"
+      ],
+      "description": "confusable_domain",
+      "category": "confusable_domain"
+    },
+    {
+      "case_id": "CH-041",
+      "query": "이체완료인데 상대방 계좌에 돈이 들어오지 않았어요.",
+      "expected_document_ids": [],
+      "description": "unsupported_or_unverified",
+      "category": "unsupported_or_unverified"
+    },
+    {
+      "case_id": "CH-042",
+      "query": "체크카드 결제를 취소했는데 일주일째 환불이 안 됩니다.",
+      "expected_document_ids": [],
+      "description": "unsupported_or_unverified",
+      "category": "unsupported_or_unverified"
+    },
+    {
+      "case_id": "CH-043",
+      "query": "잘못 보낸 돈을 반환받는 신청 절차가 궁금해요.",
+      "expected_document_ids": [],
+      "description": "unsupported_or_unverified",
+      "category": "unsupported_or_unverified"
+    },
+    {
+      "case_id": "CH-044",
+      "query": "제 신용대출 만기연장 신청 가능 여부와 심사 기준을 알려주세요.",
+      "expected_document_ids": [],
+      "description": "unsupported_or_unverified",
+      "category": "unsupported_or_unverified"
+    },
+    {
+      "case_id": "CH-045",
+      "query": "오늘 환전할 때 적용되는 환율과 우대율을 알려주세요.",
+      "expected_document_ids": [],
+      "description": "unsupported_or_unverified",
+      "category": "unsupported_or_unverified"
+    }
+  ]
+}

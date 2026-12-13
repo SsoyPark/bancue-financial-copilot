@@ -20,6 +20,21 @@ class MaskingResult:
 # 더 구체적인 형식을 먼저 처리해 다른 숫자 규칙이 가로채지 않게 한다.
 MASKING_RULES = (
     MaskingRule(
+        "인증정보",
+        "[인증정보]",
+        re.compile(
+            r"(?P<label>(?:비밀\s*번호|인증\s*번호|OTP|보안\s*코드)\s*(?:는|은|:|=)?\s*)(?P<value>\d{3}[- ]\d{3}|[a-z0-9!@#$%*_-]{4,})",
+            re.IGNORECASE,
+        ),
+    ),
+    MaskingRule(
+        "금융번호",
+        "[금융번호]",
+        re.compile(
+            r"(?P<label>(?:카드번호|계좌번호)\s*(?:는|은|:)?\s*)(?P<value>\d{8,19}|\d{4}(?:[- ]\d{4}){3})"
+        ),
+    ),
+    MaskingRule(
         pii_type="주민등록번호",
         placeholder="[주민등록번호]",
         pattern=re.compile(r"(?<!\d)\d{6}-?[1-4]\d{6}(?!\d)"),
@@ -39,7 +54,9 @@ MASKING_RULES = (
     MaskingRule(
         pii_type="전화번호",
         placeholder="[전화번호]",
-        pattern=re.compile(r"(?<!\d)(?:01[016789]|02|0[3-6][1-5])[- ]?\d{3,4}[- ]?\d{4}(?!\d)"),
+        pattern=re.compile(
+            r"(?<!\d)(?:01[016789]|02|0[3-6][1-5])[- ]?\d{3,4}[- ]?\d{4}(?!\d)"
+        ),
     ),
     MaskingRule(
         pii_type="계좌번호",
@@ -61,7 +78,7 @@ def mask_text(text: str) -> MaskingResult:
         if not rule.pattern.search(masked):
             continue
 
-        if rule.pii_type == "계좌번호":
+        if "label" in rule.pattern.groupindex:
             masked = rule.pattern.sub(
                 lambda match: f"{match.group('label')}{rule.placeholder}", masked
             )

@@ -1,0 +1,32 @@
+{
+  "json_files": 5000,
+  "qa_records": 5000,
+  "unique_qa_ids": 5000,
+  "unique_source_ids": 3581,
+  "file_processing_errors": 0,
+  "unique_normalized_questions": 4989,
+  "duplicate_question_excess": 11,
+  "questions_shared_across_sources": 9,
+  "missing_fields": {
+    "question": 0,
+    "answer": 0,
+    "follow_up_question": 0,
+    "output": 0,
+    "consulting_purpose": 0
+  },
+  "topics": {
+    "대출문의(만기/연장/조회등)": 1480,
+    "이자/연체금액": 1105,
+    "자동이체조회": 531,
+    "거래내역/잔액조회": 503,
+    "금융거래한도/비대면한도계좌": 380,
+    "만기,연장/해지,수신": 338,
+    "환전문의": 285,
+    "부수거래금리감면": 191,
+    "중계요청/착오송금": 187
+  },
+  "task_categories": {
+    "핵심 금융 용어": 4206,
+    "일반 상담": 794
+  }
+}

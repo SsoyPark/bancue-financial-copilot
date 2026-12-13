@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from .llm import DraftLLM, LLMGenerationError
 from .models import Consultation, ConsultationStatus, RiskLevel
 from .pii import sanitize_consultation
-
+from .risk import assess_risk
 
 ANALYSIS_PROMPT_VERSION = "triage-v1"
 ANALYSIS_SYSTEM_INSTRUCTION = """당신은 은행 상담 접수 내용을 구조화하는 AI입니다.
@@ -103,7 +103,7 @@ def _safer_risk(current: RiskLevel, proposed: RiskLevel) -> RiskLevel:
 
 
 def _status_for(risk: RiskLevel, current: ConsultationStatus) -> ConsultationStatus:
-    if current == ConsultationStatus.COMPLETED:
+    if current in {ConsultationStatus.COMPLETED, ConsultationStatus.ESCALATED}:
         return current
     if risk in {RiskLevel.CRITICAL, RiskLevel.HIGH}:
         return ConsultationStatus.ESCALATED
@@ -124,7 +124,7 @@ def analyze_consultation_with_llm(
     consultation: Consultation,
     client: DraftLLM,
 ) -> Consultation:
-    safe = sanitize_consultation(consultation)
+    safe = sanitize_consultation(assess_risk(consultation))
     if not client.configured:
         return safe.model_copy(
             update={
