@@ -24,7 +24,7 @@ python -m scripts.evaluate_challenge --output challenge-report.json
 python scripts/audit_validation.py /path/to/VL_은행.zip
 ```
 
-현재 실행 상태: 원본 ZIP 감사 스크립트 실제 실행 완료. GitHub 브랜치 생성은 연결 권한(403)으로 실패. 저장소 코드 직접 반영, pytest, 검색 결과 및 CI 실행은 아직 미실행. 이후 측정 결과로 오류 유형과 개선 우선순위를 확정한다.
+이 문서는 평가 설계 당시의 초안이다. 구현 후 결과는 [V2 안전성 검증](QUALITY_SAFETY_V2.md)과 [V3 후속 조치 평가](QUALITY_TRIAGE_V3.md)에 기록했다.
 
 ## 실제 데이터 기반 평가 다음 단계
 1. 기존 적재 데이터와 원천 상담 ID/정규화 질문 중복 확인.
